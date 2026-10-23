@@ -249,8 +249,8 @@ The strongest fraud pattern isn't just "large amount", it is a **TRANSFER transa
 
 ## Limitations
 
--The `isFraud` label here is simulation, not from real investigated cases. A production model would need validation against real confirmed fraud data before deployment.
--Precision is low by design, since the model is tuned to flag as much fraud as possible. In practice this would feed a manual review queue and not an automatic block.
+The `isFraud` label here is simulation, not from real investigated cases. A production model would need validation against real confirmed fraud data before deployment.
+Precision is low by design, since the model is tuned to flag as much fraud as possible. In practice this would feed a manual review queue and not an automatic block.
 
 ## How to Run
 ```bash
