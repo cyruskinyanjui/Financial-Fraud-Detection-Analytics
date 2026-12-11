@@ -58,15 +58,15 @@ print(pd.crosstab(Dataset['type'], Dataset['isFraud']))
 ```
 
 **What I found:**
--Fraud makes up only **0.13%** of all transactions (8,213 out of 6.36 million) — a heavily imbalanced dataset.
--very single fraud case happens in either `CASH_OUT` or `TRANSFER`. The other three types — `CASH_IN`, `PAYMENT`, `DEBIT` have zero fraud cases between them, despite covering 3.59 million transactions.
+-Fraud makes up only **0.13%** of all transactions (8,213 out of 6.36 million).
+-very single fraud case happens in either `CASH_OUT` or `TRANSFER`. The other three types; `CASH_IN`, `PAYMENT`and `DEBIT` have zero fraud cases between them.
 
-This is the typical way that mobile money fraud occurs in real life. Money is moved out by transfer and then cashed out rather than payments or debits.
+This reflects the typical way that mobile money fraud occurs in real life. Money is moved out by transfer and then cashed out rather than payments or debits.
 
 
 ## 3. Balance Consistency Check
 
-I then examined whether account balances make sense around each account transaction, and in particular, whether there are “mule accounts” which are accounts that have no money on them before or after receiving money, which is used to do money laundering.
+I then examined whether account balances make sense around each account transaction, and whether there are “mule accounts” which are accounts that have no money on them before or after receiving money, which is used to do money laundering.
 
 ```python
 Dataset['balanceDiffOrig'] = Dataset['oldbalanceOrg'] - Dataset['amount'] - Dataset['newbalanceOrig']
@@ -108,7 +108,7 @@ Fraudulent transactions are larger and more spread out. The middle 50% of fraud 
 
 ## 5. T-Test. This is to check whether the Amount Difference Real
 
-To check if that visual difference actually holds up statistically, I ran a Welch's t-test. I chosen this over a standard t-test since the two groups clearly have different variances.
+To check if that visual difference actually holds up statistically, I ran a Welch's t-test. I chose this over a standard t-test since the two groups clearly have different variances.
 
 ```python
 from scipy import stats
