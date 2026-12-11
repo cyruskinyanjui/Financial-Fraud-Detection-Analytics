@@ -15,7 +15,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report, confusion_matrix
 
 # 1. DATA OVERVIEW
-Dataset = pd.read_csv(r"C:\Users\HomePC\Downloads\archive (3)\PS_20174392719_1491204439457_log.csv")
+Dataset = pd.read_csv(r"C:\Users\PC\Desktop\Projects\Financial Fraud Detection Analysis\PS_20174392719_1491204439457_log.csv")
 print(Dataset.shape)
 print(Dataset.info())
 print(Dataset.head())
